@@ -1,0 +1,3 @@
+﻿airport_code,airport_name,daily_passengers,daily_movements,passengers_per_movement,taxi_berths,online_pickup_zones,online_pickup_points,parking_total,taxi_storage_capacity,online_storage_capacity,private_storage_capacity,road_nodes,road_edges,road_avg_degree,road_est_capacity_per_hour,road_est_capacity_per_step
+pudong,上海浦东国际机场,232861.8,1526.1,152.58,,,90,10023,,,10023,1865,1765,1.893,202,17
+xiaoshan,杭州萧山国际机场,138243.9,902.3,153.21,18,3,,4400,1490,1450,5789,2474,2158,1.745,209,17

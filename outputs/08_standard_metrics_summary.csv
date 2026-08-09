@@ -1,0 +1,11 @@
+﻿airport,facility,rho_peak,rho_mean,rho_ge1_steps,rho_ge1_frac,util_peak,turnover_peak_per_h,VC_peak,VC_mean,VC_ge1_frac,speed_min_kmh,density_peak,worst_LOS
+pudong,taxi,3.095,1.493,21,0.583,1.0,20.0,,,,,,
+pudong,online,4.27,2.06,23,0.639,1.0,15.0,,,,,,
+pudong,private,0.228,0.11,0,0.0,,,,,,,,
+pudong,bus,1.497,0.722,13,0.361,1.0,6.0,,,,,,
+pudong,road_overall,,,,,,,3.892,1.861,0.639,1.13,1272.03,F
+xiaoshan,taxi,1.944,0.938,17,0.472,1.0,20.0,,,,,,
+xiaoshan,online,6.049,2.918,27,0.75,1.0,15.0,,,,,,
+xiaoshan,private,0.203,0.098,0,0.0,,,,,,,,
+xiaoshan,bus,1.778,0.858,15,0.417,1.0,6.0,,,,,,
+xiaoshan,road_overall,,,,,,,0.936,0.578,0.0,35.87,42.59,E

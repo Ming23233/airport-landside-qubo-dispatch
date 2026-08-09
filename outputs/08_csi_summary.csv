@@ -1,0 +1,7 @@
+﻿airport,road_vulnerability_V,CSI,oversat_intensity,oversat_frac,peak_backlog,avg_pax_wait_min,little_L_avg_queue,little_lambda_per_min,little_W_min,little_residual,resource,F_r,S_r,L_r,criticality_Crit
+pudong,0.14502,10.2496,1.0318,0.6389,6789.3,208.64,3297.31,79.627,41.41,0.0,road_oversaturation,0.6389,7133.02,107437.3,489622554.5
+pudong,0.14502,10.2496,1.0318,0.6389,6789.3,208.64,3297.31,79.627,41.41,0.0,berth_facility,0.0972,101.59,13801.4,136282.6
+pudong,0.14502,10.2496,1.0318,0.6389,6789.3,208.64,3297.31,79.627,41.41,0.0,vehicle_supply,0.0972,0.0,-7234.3,0.0
+xiaoshan,0.22168,4.0671,0.0,0.0,2493.3,84.61,1227.88,47.272,25.97,0.0,berth_facility,0.5694,2565.51,19162.9,27993191.0
+xiaoshan,0.22168,4.0671,0.0,0.0,2493.3,84.61,1227.88,47.272,25.97,0.0,road_oversaturation,0.0,0.0,0.0,0.0
+xiaoshan,0.22168,4.0671,0.0,0.0,2493.3,84.61,1227.88,47.272,25.97,0.0,vehicle_supply,0.0417,0.0,0.0,0.0

@@ -1,0 +1,194 @@
+{
+  "pudong": {
+    "airport_code": "pudong",
+    "airport_name": "上海浦东国际机场",
+    "step": 0,
+    "time_min": 0.0,
+    "dt_min": 5.0,
+    "modes": [
+      "taxi",
+      "online",
+      "private",
+      "bus"
+    ],
+    "berth_pool_modes": [
+      "taxi",
+      "online",
+      "bus"
+    ],
+    "curb_modes": [
+      "private"
+    ],
+    "curb_dropoff_per_step": 600.0,
+    "passenger_queue": {
+      "taxi": 0.0,
+      "online": 0.0,
+      "private": 0.0,
+      "bus": 0.0
+    },
+    "vehicle_queue": {
+      "taxi": 0.0,
+      "online": 0.0,
+      "private": 0.0,
+      "bus": 0.0
+    },
+    "road_queue": {
+      "taxi": 0.0,
+      "online": 0.0,
+      "private": 0.0,
+      "bus": 0.0
+    },
+    "berths": {
+      "taxi": 20.0,
+      "online": 30.0,
+      "private": 0.0,
+      "bus": 4.0
+    },
+    "storage_capacity": {
+      "taxi": 1000.0,
+      "online": 1000.0,
+      "private": 10023.0,
+      "bus": 50.0
+    },
+    "service_time_min": {
+      "taxi": 3.0,
+      "online": 4.0,
+      "private": 5.0,
+      "bus": 10.0
+    },
+    "service_capacity_vehicle": {
+      "taxi": 33.333333333333336,
+      "online": 37.5,
+      "private": 0.0,
+      "bus": 2.0
+    },
+    "vehicle_occupancy": {
+      "taxi": 1.6,
+      "online": 1.8,
+      "private": 2.2,
+      "bus": 35.0
+    },
+    "road": {
+      "capacity_per_step": 136.0,
+      "capacity_scale": 8.0,
+      "flow": 0.0,
+      "saturation": 0.0,
+      "demand_saturation": 0.0,
+      "level": "normal",
+      "thresholds": {
+        "normal": 0.7,
+        "warning": 0.9,
+        "safe_control": 0.85
+      }
+    },
+    "metrics": {
+      "total_passenger_arrival": 0.0,
+      "total_vehicle_arrival": 0.0,
+      "total_served_passenger": 0.0,
+      "total_served_vehicle": 0.0,
+      "total_passenger_wait_min": 0.0,
+      "total_driver_wait_min": 0.0,
+      "max_passenger_queue": 0.0,
+      "max_vehicle_queue": 0.0,
+      "max_road_saturation": 0.0,
+      "max_road_demand_saturation": 0.0,
+      "max_road_queue": 0.0
+    }
+  },
+  "xiaoshan": {
+    "airport_code": "xiaoshan",
+    "airport_name": "杭州萧山国际机场",
+    "step": 0,
+    "time_min": 0.0,
+    "dt_min": 5.0,
+    "modes": [
+      "taxi",
+      "online",
+      "private",
+      "bus"
+    ],
+    "berth_pool_modes": [
+      "taxi",
+      "online",
+      "bus"
+    ],
+    "curb_modes": [
+      "private"
+    ],
+    "curb_dropoff_per_step": 400.0,
+    "passenger_queue": {
+      "taxi": 0.0,
+      "online": 0.0,
+      "private": 0.0,
+      "bus": 0.0
+    },
+    "vehicle_queue": {
+      "taxi": 0.0,
+      "online": 0.0,
+      "private": 0.0,
+      "bus": 0.0
+    },
+    "road_queue": {
+      "taxi": 0.0,
+      "online": 0.0,
+      "private": 0.0,
+      "bus": 0.0
+    },
+    "berths": {
+      "taxi": 18.0,
+      "online": 12.0,
+      "private": 0.0,
+      "bus": 2.0
+    },
+    "storage_capacity": {
+      "taxi": 1490.0,
+      "online": 1450.0,
+      "private": 5789.0,
+      "bus": 50.0
+    },
+    "service_time_min": {
+      "taxi": 3.0,
+      "online": 4.0,
+      "private": 5.0,
+      "bus": 10.0
+    },
+    "service_capacity_vehicle": {
+      "taxi": 30.0,
+      "online": 15.0,
+      "private": 0.0,
+      "bus": 1.0
+    },
+    "vehicle_occupancy": {
+      "taxi": 1.6,
+      "online": 1.8,
+      "private": 2.2,
+      "bus": 35.0
+    },
+    "road": {
+      "capacity_per_step": 136.0,
+      "capacity_scale": 8.0,
+      "flow": 0.0,
+      "saturation": 0.0,
+      "demand_saturation": 0.0,
+      "level": "normal",
+      "thresholds": {
+        "normal": 0.7,
+        "warning": 0.9,
+        "safe_control": 0.85
+      }
+    },
+    "metrics": {
+      "total_passenger_arrival": 0.0,
+      "total_vehicle_arrival": 0.0,
+      "total_served_passenger": 0.0,
+      "total_served_vehicle": 0.0,
+      "total_passenger_wait_min": 0.0,
+      "total_driver_wait_min": 0.0,
+      "max_passenger_queue": 0.0,
+      "max_vehicle_queue": 0.0,
+      "max_road_saturation": 0.0,
+      "max_road_demand_saturation": 0.0,
+      "max_road_queue": 0.0
+    }
+  }
+}

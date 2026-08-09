@@ -1,0 +1,9 @@
+﻿airport,resource,W_base,W_perturbed,delay_reduction,shadow_price_L,rank
+pudong,road_capacity,37331.8,26588.1,10743.7,107437.3,1
+pudong,berth_capacity,37331.8,35951.7,1380.1,13801.4,2
+pudong,service_speed,37331.8,35968.4,1363.4,13634.2,3
+pudong,storage_capacity,37331.8,38055.2,-723.4,-7234.3,4
+xiaoshan,berth_capacity,12185.1,10268.9,1916.3,19162.9,1
+xiaoshan,service_speed,12185.1,10287.6,1897.5,18974.9,2
+xiaoshan,road_capacity,12185.1,12185.1,0.0,0.0,3
+xiaoshan,storage_capacity,12185.1,12185.1,0.0,0.0,4

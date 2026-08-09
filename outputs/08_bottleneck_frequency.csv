@@ -1,0 +1,9 @@
+﻿airport,resource,frequency_F,severity_S,count
+pudong,vehicle_supply,0.0972,0.0,14
+pudong,berth_facility,0.0972,101.59,14
+pudong,demand_limited,0.1667,0.0,24
+pudong,road_oversaturation,0.6389,7133.02,92
+xiaoshan,vehicle_supply,0.0417,0.0,6
+xiaoshan,berth_facility,0.5694,2565.51,82
+xiaoshan,demand_limited,0.3889,0.0,56
+xiaoshan,road_oversaturation,0.0,0.0,0

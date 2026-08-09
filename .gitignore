@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Local editor and OS files
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Large raw map/data files should not be committed.
+*.osm.pbf
+*.shp.zip
+*.zip
+sj/maps_tmp/
+sj/other/
+
+# LaTeX/editor temporary files, if copied into the repository.
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.out
+*.run.xml
+*.synctex.gz

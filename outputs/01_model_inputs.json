@@ -1,0 +1,1114 @@
+{
+  "metadata": {
+    "source_dir": "D:\\LW\\JS\\20260334B附件\\sj",
+    "purpose": "prepared inputs for demand generator and dynamic dispatch simulation"
+  },
+  "assumptions": {
+    "time": {
+      "dt_min": 5,
+      "mpc_horizon_steps": 6,
+      "mpc_horizon_min": 30
+    },
+    "arrival_ratio": 0.5,
+    "peak_hour_ratio_scenarios": {
+      "normal_peak": 0.1,
+      "strong_peak": 0.12,
+      "extreme_peak": 0.15
+    },
+    "mode_share_scenarios": {
+      "baseline": {
+        "taxi": 0.12,
+        "online": 0.2,
+        "private": 0.23,
+        "bus": 0.08,
+        "metro": 0.34,
+        "other": 0.03
+      },
+      "car_intensive": {
+        "taxi": 0.15,
+        "online": 0.25,
+        "private": 0.28,
+        "bus": 0.06,
+        "metro": 0.24,
+        "other": 0.02
+      },
+      "public_transport_intensive": {
+        "taxi": 0.1,
+        "online": 0.15,
+        "private": 0.18,
+        "bus": 0.1,
+        "metro": 0.45,
+        "other": 0.02
+      }
+    },
+    "vehicle_occupancy": {
+      "taxi": 1.6,
+      "online": 1.8,
+      "private": 2.2,
+      "bus": 35.0
+    },
+    "service_time_min": {
+      "taxi": 3.0,
+      "online": 4.0,
+      "private": 5.0,
+      "bus": 10.0
+    },
+    "time_window_min": {
+      "online_early": 5,
+      "online_late": 10,
+      "private_max_dwell": 3
+    },
+    "road_thresholds": {
+      "normal": 0.7,
+      "warning": 0.9,
+      "safe_control": 0.85
+    },
+    "objective_weights": {
+      "passenger_wait": 1.0,
+      "driver_wait": 0.6,
+      "road_congestion": 1.2,
+      "driver_fairness": 0.4,
+      "guidance_penalty": 0.2
+    }
+  },
+  "airports": {
+    "pudong": {
+      "code": "pudong",
+      "name": "上海浦东国际机场",
+      "core": {
+        "year": 2025,
+        "passenger_throughput": 84994548.0,
+        "aircraft_movements": 557043.0,
+        "daily_passengers": 232861.8,
+        "daily_movements": 1526.1,
+        "passengers_per_movement": 152.58
+      },
+      "supplemental": {
+        "facilities": {
+          "taxi_pickup_locations": [
+            "T1到达12号门外",
+            "T2到达26号门外"
+          ],
+          "taxi_berths": null,
+          "online_pickup_points": 90,
+          "online_pickup_zones": null,
+          "parking_capacity": {
+            "P1": 2772,
+            "P2": 2401,
+            "P4": 4850,
+            "total": 10023
+          },
+          "p4_shuttle_headway_min": {
+            "peak": 10,
+            "off_peak": 15
+          },
+          "vehicle_storage_capacity": {
+            "taxi": null,
+            "online": null,
+            "private": 10023,
+            "bus": null
+          }
+        },
+        "calibration": {
+          "daily_vehicle_flow": {},
+          "driver_wait_min": {},
+          "special_peak": {
+            "spring_festival_daily_passengers": 257000
+          }
+        }
+      },
+      "road_topology": {
+        "airport": "上海浦东国际机场",
+        "nodes": 1865,
+        "edges": 1765,
+        "average_degree": 1.893,
+        "intersection_nodes_degree_ge_3": 234,
+        "dead_end_nodes_degree_1": 512,
+        "road_class_edge_count": {
+          "tertiary": 572,
+          "primary": 396,
+          "secondary": 370,
+          "motorway_link": 141,
+          "motorway": 102,
+          "trunk": 80,
+          "trunk_link": 36,
+          "primary_link": 35,
+          "tertiary_link": 21,
+          "secondary_link": 12
+        },
+        "top_road_name_edge_count": {
+          "下盐公路": 96,
+          "川南奉公路": 90,
+          "大川公路": 60,
+          "凌空路": 59,
+          "申嘉湖高速": 39,
+          "迎宾高速": 39,
+          "南祝路": 38,
+          "上海绕城高速": 30,
+          "华夏东路": 28,
+          "卫亭路": 25,
+          "盐朝公路": 24,
+          "华洲路": 19,
+          "施新路": 19,
+          "上飞路": 19,
+          "听潮路": 19,
+          "海滨路": 18,
+          "闻居西路": 18,
+          "闻居路": 18,
+          "拱晨路": 17,
+          "东川公路": 16
+        },
+        "estimated_capacity_per_hour": 202,
+        "estimated_capacity_per_step": 17
+      },
+      "local_facility_stats": {
+        "airport": "上海浦东国际机场",
+        "nodes": 5790,
+        "edges": 5926,
+        "intersections_degree_ge_3": 1000,
+        "feature_records": 221,
+        "road_class_edge_count": {
+          "service": 3625,
+          "tertiary": 480,
+          "residential": 349,
+          "unclassified": 343,
+          "primary": 341,
+          "trunk": 253,
+          "trunk_link": 173,
+          "primary_link": 99,
+          "motorway_link": 65,
+          "footway": 50,
+          "tertiary_link": 48,
+          "secondary": 47,
+          "motorway": 33,
+          "secondary_link": 20
+        },
+        "feature_count": {
+          "transport_point:bus_stop": 46,
+          "transport_point:railway_station": 7,
+          "transport_area:apron": 12,
+          "transport_area:railway_station": 3,
+          "transport_area:airport": 1,
+          "traffic_point:turning_circle": 18,
+          "traffic_point:motorway_junction": 8,
+          "traffic_point:parking": 1,
+          "traffic_area:parking": 29,
+          "poi_point:toilet": 21,
+          "poi_point:cafe": 14,
+          "poi_point:drinking_water": 10,
+          "poi_point:restaurant": 8,
+          "poi_point:convenience": 5,
+          "poi_point:post_office": 3,
+          "poi_point:gift_shop": 3,
+          "poi_point:hotel": 2,
+          "poi_point:bookshop": 2,
+          "poi_point:fast_food": 2,
+          "poi_point:bakery": 2,
+          "poi_point:waste_basket": 2,
+          "poi_point:tourist_info": 2,
+          "poi_point:vending_machine": 2,
+          "poi_point:tower": 1,
+          "poi_point:atm": 1,
+          "poi_point:clothes": 1,
+          "poi_point:supermarket": 1,
+          "poi_point:optician": 1,
+          "poi_area:pitch": 7,
+          "poi_area:hotel": 3,
+          "poi_area:park": 2,
+          "poi_area:tower": 1,
+          "building_area:building": 508,
+          "railway:subway": 14,
+          "railway:monorail": 9,
+          "railway:light_rail": 9,
+          "railway:rail": 7
+        }
+      },
+      "derived": {
+        "normal_peak": {
+          "peak_hour_arrival_passengers": 11643.09,
+          "peak_step_arrival_passengers": 970.26,
+          "mode_demands": {
+            "baseline": {
+              "taxi": {
+                "passenger_per_hour": 1397.17,
+                "passenger_per_step": 116.43,
+                "vehicle_per_hour": 873.23,
+                "vehicle_per_step": 72.77
+              },
+              "online": {
+                "passenger_per_hour": 2328.62,
+                "passenger_per_step": 194.05,
+                "vehicle_per_hour": 1293.68,
+                "vehicle_per_step": 107.81
+              },
+              "private": {
+                "passenger_per_hour": 2677.91,
+                "passenger_per_step": 223.16,
+                "vehicle_per_hour": 1217.23,
+                "vehicle_per_step": 101.44
+              },
+              "bus": {
+                "passenger_per_hour": 931.45,
+                "passenger_per_step": 77.62,
+                "vehicle_per_hour": 26.61,
+                "vehicle_per_step": 2.22
+              },
+              "metro": {
+                "passenger_per_hour": 3958.65,
+                "passenger_per_step": 329.89,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 349.29,
+                "passenger_per_step": 29.11,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            },
+            "car_intensive": {
+              "taxi": {
+                "passenger_per_hour": 1746.46,
+                "passenger_per_step": 145.54,
+                "vehicle_per_hour": 1091.54,
+                "vehicle_per_step": 90.96
+              },
+              "online": {
+                "passenger_per_hour": 2910.77,
+                "passenger_per_step": 242.56,
+                "vehicle_per_hour": 1617.1,
+                "vehicle_per_step": 134.76
+              },
+              "private": {
+                "passenger_per_hour": 3260.07,
+                "passenger_per_step": 271.67,
+                "vehicle_per_hour": 1481.85,
+                "vehicle_per_step": 123.49
+              },
+              "bus": {
+                "passenger_per_hour": 698.59,
+                "passenger_per_step": 58.22,
+                "vehicle_per_hour": 19.96,
+                "vehicle_per_step": 1.66
+              },
+              "metro": {
+                "passenger_per_hour": 2794.34,
+                "passenger_per_step": 232.86,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 232.86,
+                "passenger_per_step": 19.41,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            },
+            "public_transport_intensive": {
+              "taxi": {
+                "passenger_per_hour": 1164.31,
+                "passenger_per_step": 97.03,
+                "vehicle_per_hour": 727.69,
+                "vehicle_per_step": 60.64
+              },
+              "online": {
+                "passenger_per_hour": 1746.46,
+                "passenger_per_step": 145.54,
+                "vehicle_per_hour": 970.26,
+                "vehicle_per_step": 80.85
+              },
+              "private": {
+                "passenger_per_hour": 2095.76,
+                "passenger_per_step": 174.65,
+                "vehicle_per_hour": 952.62,
+                "vehicle_per_step": 79.38
+              },
+              "bus": {
+                "passenger_per_hour": 1164.31,
+                "passenger_per_step": 97.03,
+                "vehicle_per_hour": 33.27,
+                "vehicle_per_step": 2.77
+              },
+              "metro": {
+                "passenger_per_hour": 5239.39,
+                "passenger_per_step": 436.62,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 232.86,
+                "passenger_per_step": 19.41,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            }
+          }
+        },
+        "strong_peak": {
+          "peak_hour_arrival_passengers": 13971.71,
+          "peak_step_arrival_passengers": 1164.31,
+          "mode_demands": {
+            "baseline": {
+              "taxi": {
+                "passenger_per_hour": 1676.6,
+                "passenger_per_step": 139.72,
+                "vehicle_per_hour": 1047.88,
+                "vehicle_per_step": 87.32
+              },
+              "online": {
+                "passenger_per_hour": 2794.34,
+                "passenger_per_step": 232.86,
+                "vehicle_per_hour": 1552.41,
+                "vehicle_per_step": 129.37
+              },
+              "private": {
+                "passenger_per_hour": 3213.49,
+                "passenger_per_step": 267.79,
+                "vehicle_per_hour": 1460.68,
+                "vehicle_per_step": 121.72
+              },
+              "bus": {
+                "passenger_per_hour": 1117.74,
+                "passenger_per_step": 93.14,
+                "vehicle_per_hour": 31.94,
+                "vehicle_per_step": 2.66
+              },
+              "metro": {
+                "passenger_per_hour": 4750.38,
+                "passenger_per_step": 395.87,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 419.15,
+                "passenger_per_step": 34.93,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            },
+            "car_intensive": {
+              "taxi": {
+                "passenger_per_hour": 2095.76,
+                "passenger_per_step": 174.65,
+                "vehicle_per_hour": 1309.85,
+                "vehicle_per_step": 109.15
+              },
+              "online": {
+                "passenger_per_hour": 3492.93,
+                "passenger_per_step": 291.08,
+                "vehicle_per_hour": 1940.51,
+                "vehicle_per_step": 161.71
+              },
+              "private": {
+                "passenger_per_hour": 3912.08,
+                "passenger_per_step": 326.01,
+                "vehicle_per_hour": 1778.22,
+                "vehicle_per_step": 148.18
+              },
+              "bus": {
+                "passenger_per_hour": 838.3,
+                "passenger_per_step": 69.86,
+                "vehicle_per_hour": 23.95,
+                "vehicle_per_step": 2.0
+              },
+              "metro": {
+                "passenger_per_hour": 3353.21,
+                "passenger_per_step": 279.43,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 279.43,
+                "passenger_per_step": 23.29,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            },
+            "public_transport_intensive": {
+              "taxi": {
+                "passenger_per_hour": 1397.17,
+                "passenger_per_step": 116.43,
+                "vehicle_per_hour": 873.23,
+                "vehicle_per_step": 72.77
+              },
+              "online": {
+                "passenger_per_hour": 2095.76,
+                "passenger_per_step": 174.65,
+                "vehicle_per_hour": 1164.31,
+                "vehicle_per_step": 97.03
+              },
+              "private": {
+                "passenger_per_hour": 2514.91,
+                "passenger_per_step": 209.58,
+                "vehicle_per_hour": 1143.14,
+                "vehicle_per_step": 95.26
+              },
+              "bus": {
+                "passenger_per_hour": 1397.17,
+                "passenger_per_step": 116.43,
+                "vehicle_per_hour": 39.92,
+                "vehicle_per_step": 3.33
+              },
+              "metro": {
+                "passenger_per_hour": 6287.27,
+                "passenger_per_step": 523.94,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 279.43,
+                "passenger_per_step": 23.29,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            }
+          }
+        },
+        "extreme_peak": {
+          "peak_hour_arrival_passengers": 17464.63,
+          "peak_step_arrival_passengers": 1455.39,
+          "mode_demands": {
+            "baseline": {
+              "taxi": {
+                "passenger_per_hour": 2095.76,
+                "passenger_per_step": 174.65,
+                "vehicle_per_hour": 1309.85,
+                "vehicle_per_step": 109.15
+              },
+              "online": {
+                "passenger_per_hour": 3492.93,
+                "passenger_per_step": 291.08,
+                "vehicle_per_hour": 1940.51,
+                "vehicle_per_step": 161.71
+              },
+              "private": {
+                "passenger_per_hour": 4016.87,
+                "passenger_per_step": 334.74,
+                "vehicle_per_hour": 1825.85,
+                "vehicle_per_step": 152.15
+              },
+              "bus": {
+                "passenger_per_hour": 1397.17,
+                "passenger_per_step": 116.43,
+                "vehicle_per_hour": 39.92,
+                "vehicle_per_step": 3.33
+              },
+              "metro": {
+                "passenger_per_hour": 5937.98,
+                "passenger_per_step": 494.83,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 523.94,
+                "passenger_per_step": 43.66,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            },
+            "car_intensive": {
+              "taxi": {
+                "passenger_per_hour": 2619.7,
+                "passenger_per_step": 218.31,
+                "vehicle_per_hour": 1637.31,
+                "vehicle_per_step": 136.44
+              },
+              "online": {
+                "passenger_per_hour": 4366.16,
+                "passenger_per_step": 363.85,
+                "vehicle_per_hour": 2425.64,
+                "vehicle_per_step": 202.14
+              },
+              "private": {
+                "passenger_per_hour": 4890.1,
+                "passenger_per_step": 407.51,
+                "vehicle_per_hour": 2222.77,
+                "vehicle_per_step": 185.23
+              },
+              "bus": {
+                "passenger_per_hour": 1047.88,
+                "passenger_per_step": 87.32,
+                "vehicle_per_hour": 29.94,
+                "vehicle_per_step": 2.49
+              },
+              "metro": {
+                "passenger_per_hour": 4191.51,
+                "passenger_per_step": 349.29,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 349.29,
+                "passenger_per_step": 29.11,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            },
+            "public_transport_intensive": {
+              "taxi": {
+                "passenger_per_hour": 1746.46,
+                "passenger_per_step": 145.54,
+                "vehicle_per_hour": 1091.54,
+                "vehicle_per_step": 90.96
+              },
+              "online": {
+                "passenger_per_hour": 2619.7,
+                "passenger_per_step": 218.31,
+                "vehicle_per_hour": 1455.39,
+                "vehicle_per_step": 121.28
+              },
+              "private": {
+                "passenger_per_hour": 3143.63,
+                "passenger_per_step": 261.97,
+                "vehicle_per_hour": 1428.92,
+                "vehicle_per_step": 119.08
+              },
+              "bus": {
+                "passenger_per_hour": 1746.46,
+                "passenger_per_step": 145.54,
+                "vehicle_per_hour": 49.9,
+                "vehicle_per_step": 4.16
+              },
+              "metro": {
+                "passenger_per_hour": 7859.09,
+                "passenger_per_step": 654.92,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 349.29,
+                "passenger_per_step": 29.11,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "xiaoshan": {
+      "code": "xiaoshan",
+      "name": "杭州萧山国际机场",
+      "core": {
+        "year": 2025,
+        "passenger_throughput": 50459018.0,
+        "aircraft_movements": 329355.0,
+        "daily_passengers": 138243.9,
+        "daily_movements": 902.3,
+        "passengers_per_movement": 153.21
+      },
+      "supplemental": {
+        "facilities": {
+          "taxi_pickup_locations": [
+            "T3到达层14号门外",
+            "T4与交通中心F1层连廊处"
+          ],
+          "taxi_berths": 18,
+          "online_pickup_points": null,
+          "online_pickup_zones": 3,
+          "parking_capacity": {
+            "traffic_center": 4400,
+            "total": 4400
+          },
+          "vehicle_storage_capacity": {
+            "taxi": 1490,
+            "online": 1450,
+            "private": 5789,
+            "bus": null
+          }
+        },
+        "calibration": {
+          "metro_share_observed": 0.34,
+          "daily_vehicle_flow": {
+            "total": 100000,
+            "taxi": 4000,
+            "online": 7000,
+            "online_b2_zone": 3000
+          },
+          "driver_wait_min": {
+            "taxi": [
+              300,
+              360
+            ],
+            "online": [
+              30,
+              60
+            ]
+          }
+        }
+      },
+      "road_topology": {
+        "airport": "杭州萧山国际机场",
+        "nodes": 2474,
+        "edges": 2158,
+        "average_degree": 1.745,
+        "intersection_nodes_degree_ge_3": 245,
+        "dead_end_nodes_degree_1": 957,
+        "road_class_edge_count": {
+          "tertiary": 588,
+          "secondary": 537,
+          "primary": 522,
+          "motorway": 177,
+          "motorway_link": 132,
+          "trunk": 77,
+          "secondary_link": 43,
+          "primary_link": 38,
+          "trunk_link": 38,
+          "tertiary_link": 6
+        },
+        "top_road_name_edge_count": {
+          "杭州湾环线高速": 86,
+          "红十五线": 62,
+          "之江东路": 47,
+          "建设四路": 46,
+          "河景路": 44,
+          "沪昆高速": 38,
+          "钱塘地面路": 36,
+          "钱陶公路": 30,
+          "25号大街": 28,
+          "江东大道": 28,
+          "6号大街": 27,
+          "杭甬高速": 22,
+          "G104": 22,
+          "八柯线": 22,
+          "江东大道快速路": 22,
+          "23号大街": 20,
+          "靖江路": 19,
+          "友谊路": 19,
+          "机场高速": 18,
+          "12号大街": 18
+        },
+        "estimated_capacity_per_hour": 209,
+        "estimated_capacity_per_step": 17
+      },
+      "local_facility_stats": {
+        "airport": "杭州萧山国际机场",
+        "nodes": 8774,
+        "edges": 9373,
+        "intersections_degree_ge_3": 1954,
+        "feature_records": 237,
+        "road_class_edge_count": {
+          "service": 2770,
+          "unclassified": 2072,
+          "residential": 2064,
+          "tertiary": 794,
+          "secondary": 619,
+          "primary": 514,
+          "footway": 220,
+          "motorway": 127,
+          "motorway_link": 98,
+          "secondary_link": 75,
+          "cycleway": 16,
+          "tertiary_link": 4
+        },
+        "feature_count": {
+          "transport_point:bus_stop": 58,
+          "transport_point:railway_station": 3,
+          "transport_point:taxi": 2,
+          "transport_point:helipad": 1,
+          "transport_area:apron": 9,
+          "transport_area:airport": 1,
+          "transport_area:railway_station": 1,
+          "transport_area:bus_station": 1,
+          "traffic_point:pedestrian_crossing": 14,
+          "traffic_point:traffic_signals": 10,
+          "traffic_point:fuel": 1,
+          "traffic_point:motorway_junction": 1,
+          "traffic_area:parking": 35,
+          "traffic_area:fuel": 6,
+          "poi_point:cafe": 10,
+          "poi_point:restaurant": 8,
+          "poi_point:fast_food": 6,
+          "poi_point:toilet": 4,
+          "poi_point:drinking_water": 3,
+          "poi_point:bookshop": 1,
+          "poi_point:hotel": 1,
+          "poi_point:car_wash": 1,
+          "poi_point:convenience": 1,
+          "poi_point:comms_tower": 1,
+          "poi_area:school": 12,
+          "poi_area:park": 11,
+          "poi_area:pitch": 6,
+          "poi_area:kindergarten": 6,
+          "poi_area:hospital": 5,
+          "poi_area:hotel": 4,
+          "poi_area:police": 4,
+          "poi_area:graveyard": 2,
+          "poi_area:restaurant": 1,
+          "poi_area:wastewater_plant": 1,
+          "poi_area:fire_station": 1,
+          "poi_area:water_works": 1,
+          "poi_area:recycling": 1,
+          "poi_area:town_hall": 1,
+          "poi_area:tower": 1,
+          "poi_area:car_dealership": 1,
+          "building_area:building": 409,
+          "railway:subway": 35,
+          "railway:rail": 10
+        }
+      },
+      "derived": {
+        "normal_peak": {
+          "peak_hour_arrival_passengers": 6912.19,
+          "peak_step_arrival_passengers": 576.02,
+          "mode_demands": {
+            "baseline": {
+              "taxi": {
+                "passenger_per_hour": 829.46,
+                "passenger_per_step": 69.12,
+                "vehicle_per_hour": 518.41,
+                "vehicle_per_step": 43.2
+              },
+              "online": {
+                "passenger_per_hour": 1382.44,
+                "passenger_per_step": 115.2,
+                "vehicle_per_hour": 768.02,
+                "vehicle_per_step": 64.0
+              },
+              "private": {
+                "passenger_per_hour": 1589.8,
+                "passenger_per_step": 132.48,
+                "vehicle_per_hour": 722.64,
+                "vehicle_per_step": 60.22
+              },
+              "bus": {
+                "passenger_per_hour": 552.98,
+                "passenger_per_step": 46.08,
+                "vehicle_per_hour": 15.8,
+                "vehicle_per_step": 1.32
+              },
+              "metro": {
+                "passenger_per_hour": 2350.15,
+                "passenger_per_step": 195.85,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 207.37,
+                "passenger_per_step": 17.28,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            },
+            "car_intensive": {
+              "taxi": {
+                "passenger_per_hour": 1036.83,
+                "passenger_per_step": 86.4,
+                "vehicle_per_hour": 648.02,
+                "vehicle_per_step": 54.0
+              },
+              "online": {
+                "passenger_per_hour": 1728.05,
+                "passenger_per_step": 144.0,
+                "vehicle_per_hour": 960.03,
+                "vehicle_per_step": 80.0
+              },
+              "private": {
+                "passenger_per_hour": 1935.41,
+                "passenger_per_step": 161.28,
+                "vehicle_per_hour": 879.73,
+                "vehicle_per_step": 73.31
+              },
+              "bus": {
+                "passenger_per_hour": 414.73,
+                "passenger_per_step": 34.56,
+                "vehicle_per_hour": 11.85,
+                "vehicle_per_step": 0.99
+              },
+              "metro": {
+                "passenger_per_hour": 1658.93,
+                "passenger_per_step": 138.24,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 138.24,
+                "passenger_per_step": 11.52,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            },
+            "public_transport_intensive": {
+              "taxi": {
+                "passenger_per_hour": 691.22,
+                "passenger_per_step": 57.6,
+                "vehicle_per_hour": 432.01,
+                "vehicle_per_step": 36.0
+              },
+              "online": {
+                "passenger_per_hour": 1036.83,
+                "passenger_per_step": 86.4,
+                "vehicle_per_hour": 576.02,
+                "vehicle_per_step": 48.0
+              },
+              "private": {
+                "passenger_per_hour": 1244.2,
+                "passenger_per_step": 103.68,
+                "vehicle_per_hour": 565.54,
+                "vehicle_per_step": 47.13
+              },
+              "bus": {
+                "passenger_per_hour": 691.22,
+                "passenger_per_step": 57.6,
+                "vehicle_per_hour": 19.75,
+                "vehicle_per_step": 1.65
+              },
+              "metro": {
+                "passenger_per_hour": 3110.49,
+                "passenger_per_step": 259.21,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 138.24,
+                "passenger_per_step": 11.52,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            }
+          }
+        },
+        "strong_peak": {
+          "peak_hour_arrival_passengers": 8294.63,
+          "peak_step_arrival_passengers": 691.22,
+          "mode_demands": {
+            "baseline": {
+              "taxi": {
+                "passenger_per_hour": 995.36,
+                "passenger_per_step": 82.95,
+                "vehicle_per_hour": 622.1,
+                "vehicle_per_step": 51.84
+              },
+              "online": {
+                "passenger_per_hour": 1658.93,
+                "passenger_per_step": 138.24,
+                "vehicle_per_hour": 921.63,
+                "vehicle_per_step": 76.8
+              },
+              "private": {
+                "passenger_per_hour": 1907.77,
+                "passenger_per_step": 158.98,
+                "vehicle_per_hour": 867.17,
+                "vehicle_per_step": 72.26
+              },
+              "bus": {
+                "passenger_per_hour": 663.57,
+                "passenger_per_step": 55.3,
+                "vehicle_per_hour": 18.96,
+                "vehicle_per_step": 1.58
+              },
+              "metro": {
+                "passenger_per_hour": 2820.18,
+                "passenger_per_step": 235.01,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 248.84,
+                "passenger_per_step": 20.74,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            },
+            "car_intensive": {
+              "taxi": {
+                "passenger_per_hour": 1244.2,
+                "passenger_per_step": 103.68,
+                "vehicle_per_hour": 777.62,
+                "vehicle_per_step": 64.8
+              },
+              "online": {
+                "passenger_per_hour": 2073.66,
+                "passenger_per_step": 172.8,
+                "vehicle_per_hour": 1152.03,
+                "vehicle_per_step": 96.0
+              },
+              "private": {
+                "passenger_per_hour": 2322.5,
+                "passenger_per_step": 193.54,
+                "vehicle_per_hour": 1055.68,
+                "vehicle_per_step": 87.97
+              },
+              "bus": {
+                "passenger_per_hour": 497.68,
+                "passenger_per_step": 41.47,
+                "vehicle_per_hour": 14.22,
+                "vehicle_per_step": 1.18
+              },
+              "metro": {
+                "passenger_per_hour": 1990.71,
+                "passenger_per_step": 165.89,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 165.89,
+                "passenger_per_step": 13.82,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            },
+            "public_transport_intensive": {
+              "taxi": {
+                "passenger_per_hour": 829.46,
+                "passenger_per_step": 69.12,
+                "vehicle_per_hour": 518.41,
+                "vehicle_per_step": 43.2
+              },
+              "online": {
+                "passenger_per_hour": 1244.2,
+                "passenger_per_step": 103.68,
+                "vehicle_per_hour": 691.22,
+                "vehicle_per_step": 57.6
+              },
+              "private": {
+                "passenger_per_hour": 1493.03,
+                "passenger_per_step": 124.42,
+                "vehicle_per_hour": 678.65,
+                "vehicle_per_step": 56.55
+              },
+              "bus": {
+                "passenger_per_hour": 829.46,
+                "passenger_per_step": 69.12,
+                "vehicle_per_hour": 23.7,
+                "vehicle_per_step": 1.97
+              },
+              "metro": {
+                "passenger_per_hour": 3732.59,
+                "passenger_per_step": 311.05,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 165.89,
+                "passenger_per_step": 13.82,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            }
+          }
+        },
+        "extreme_peak": {
+          "peak_hour_arrival_passengers": 10368.29,
+          "peak_step_arrival_passengers": 864.02,
+          "mode_demands": {
+            "baseline": {
+              "taxi": {
+                "passenger_per_hour": 1244.2,
+                "passenger_per_step": 103.68,
+                "vehicle_per_hour": 777.62,
+                "vehicle_per_step": 64.8
+              },
+              "online": {
+                "passenger_per_hour": 2073.66,
+                "passenger_per_step": 172.8,
+                "vehicle_per_hour": 1152.03,
+                "vehicle_per_step": 96.0
+              },
+              "private": {
+                "passenger_per_hour": 2384.71,
+                "passenger_per_step": 198.73,
+                "vehicle_per_hour": 1083.96,
+                "vehicle_per_step": 90.33
+              },
+              "bus": {
+                "passenger_per_hour": 829.46,
+                "passenger_per_step": 69.12,
+                "vehicle_per_hour": 23.7,
+                "vehicle_per_step": 1.97
+              },
+              "metro": {
+                "passenger_per_hour": 3525.22,
+                "passenger_per_step": 293.77,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 311.05,
+                "passenger_per_step": 25.92,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            },
+            "car_intensive": {
+              "taxi": {
+                "passenger_per_hour": 1555.24,
+                "passenger_per_step": 129.6,
+                "vehicle_per_hour": 972.03,
+                "vehicle_per_step": 81.0
+              },
+              "online": {
+                "passenger_per_hour": 2592.07,
+                "passenger_per_step": 216.01,
+                "vehicle_per_hour": 1440.04,
+                "vehicle_per_step": 120.0
+              },
+              "private": {
+                "passenger_per_hour": 2903.12,
+                "passenger_per_step": 241.93,
+                "vehicle_per_hour": 1319.6,
+                "vehicle_per_step": 109.97
+              },
+              "bus": {
+                "passenger_per_hour": 622.1,
+                "passenger_per_step": 51.84,
+                "vehicle_per_hour": 17.77,
+                "vehicle_per_step": 1.48
+              },
+              "metro": {
+                "passenger_per_hour": 2488.39,
+                "passenger_per_step": 207.37,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 207.37,
+                "passenger_per_step": 17.28,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            },
+            "public_transport_intensive": {
+              "taxi": {
+                "passenger_per_hour": 1036.83,
+                "passenger_per_step": 86.4,
+                "vehicle_per_hour": 648.02,
+                "vehicle_per_step": 54.0
+              },
+              "online": {
+                "passenger_per_hour": 1555.24,
+                "passenger_per_step": 129.6,
+                "vehicle_per_hour": 864.02,
+                "vehicle_per_step": 72.0
+              },
+              "private": {
+                "passenger_per_hour": 1866.29,
+                "passenger_per_step": 155.52,
+                "vehicle_per_hour": 848.31,
+                "vehicle_per_step": 70.69
+              },
+              "bus": {
+                "passenger_per_hour": 1036.83,
+                "passenger_per_step": 86.4,
+                "vehicle_per_hour": 29.62,
+                "vehicle_per_step": 2.47
+              },
+              "metro": {
+                "passenger_per_hour": 4665.73,
+                "passenger_per_step": 388.81,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              },
+              "other": {
+                "passenger_per_hour": 207.37,
+                "passenger_per_step": 17.28,
+                "vehicle_per_hour": null,
+                "vehicle_per_step": null
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
